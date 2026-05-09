@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <style>
+        :root { --cyan: #00ffff; --dark: #0a0a0a; }
+        body { margin: 0; padding: 0; background: #000; font-family: sans-serif; color: #fff; overflow: hidden; }
+        
+        /* Hiệu ứng Nộ Pháo khi kích hoạt */
+        @keyframes shock {
+            0% { transform: scale(1); filter: hue-rotate(0deg); }
+            20% { transform: scale(1.03); filter: hue-rotate(90deg) brightness(2); }
+            100% { transform: scale(1); filter: hue-rotate(0deg); }
+        }
+        .active-boom { animation: shock 0.3s ease-out; }
+
+        .panel {
+            width: 340px; height: 92vh; background: var(--dark);
+            border: 2px solid var(--cyan); border-radius: 20px;
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            box-shadow: 0 0 25px var(--cyan); display: flex; flex-direction: column;
+        }
+
+        .header {
+            padding: 15px; text-align: center; font-weight: bold; font-size: 20px;
+            border-bottom: 1px solid var(--cyan); color: var(--cyan); text-shadow: 0 0 10px var(--cyan);
+        }
+
+        .list { flex: 1; overflow-y: auto; padding: 10px; }
+        
+        .item {
+            background: #151515; margin-bottom: 8px; padding: 12px;
+            border-radius: 10px; display: flex; justify-content: space-between; align-items: center;
+            border-left: 3px solid var(--cyan);
+        }
+
+        .item span { font-size: 13px; font-weight: bold; color: #ccc; }
+
+        /* Switch */
+        .switch { position: relative; width: 44px; height: 22px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #333; transition: .4s; border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute; content: ""; height: 16px; width: 16px;
+            left: 3px; bottom: 3px; background-color: white; transition: .4s; border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--cyan); box-shadow: 0 0 10px var(--cyan); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        .footer { padding: 15px; }
+        .btn {
+            width: 100%; padding: 15px; border-radius: 12px; border: none;
+            background: var(--cyan); color: #000; font-weight: bold; font-size: 16px;
+            box-shadow: 0 0 15px var(--cyan);
+        }
+    </style>
+</head>
+<body>
+
+<div class="panel" id="panel">
+    <div class="header">DTH AIM ASSIST V5</div>
+    <div class="list" id="main-list"></div>
+    <div class="footer">
+        <button class="btn" onclick="go()">KÍCH HOẠT & VÀO GAME</button>
+    </div>
+</div>
+
+<script>
+    const tools = [
+        "Tăng Độ Nhạy X/Y", "Hỗ Trợ Kéo Tâm Auto", "Fix Lỗi Chệch Tâm", "DPI Cao Cấp (900)",
+        "Tối Ưu FPS Game", "Giảm Delay Cảm Ứng", "Macro Ghim Tâm", "Bypass Cảm Biến",
+        "Kéo Tâm Shotgun", "Kéo Tâm Liên Thanh", "Ổn Định Khung Hình", "Xóa Lag Hệ Thống",
+        "Regedit Mobile", "Tăng Tốc Chạm 0.1s", "Hỗ Trợ Ngắm Snip", "Tự Động Vuốt Tâm",
+        "Smooth Touch VIP", "Tối Ưu Cấu Hình", "Hỗ Trợ Cận Chiến", "Anti-Lag Kéo Tâm"
+    ];
+
+    const container = document.getElementById('main-list');
+    tools.forEach(t => {
+        container.innerHTML += `
+            <div class="item">
+                <span>${t}</span>
+                <label class="switch"><input type="checkbox" onchange="effect()"><span class="slider"></span></label>
+            </div>
+        `;
+    });
+
+    function effect() {
+        const p = document.getElementById('panel');
+        p.classList.remove('active-boom');
+        void p.offsetWidth;
+        p.classList.add('active-boom');
+        if (navigator.vibrate) navigator.vibrate(60);
+    }
+
+    function go() {
+        alert("Đã tối ưu độ nhạy kéo tâm! Chúc bạn bắn như hack!");
+        window.location.href = "intent://#Intent;scheme=android-app;package=com.dts.freefireth;end";
+    }
+</script>
+
+</body>
+</html>
